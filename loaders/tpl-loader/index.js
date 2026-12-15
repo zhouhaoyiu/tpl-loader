@@ -1,10 +1,9 @@
 const { tplReplace } = require('../utils')
-const { getOptions } = require('loader-utils')
 
 function tplLoader(source) {
   source = source.replace(/\s+/g, '')
   console.log(source)
-  const { log } = getOptions(this)
+  const { log } = this.getOptions()
 
   const _log = log ? `console.log('compiled the file which is from ${this.resourcePath}')` : ''
   
